@@ -19,7 +19,7 @@ test("public legal routes render website policy data, never event policy data", 
   assert.match(page, /websitePolicy\.sections\.map/);
   assert.doesNotMatch(page, /policy\.sections\.map/);
 
-  assert.match(legacy, /^\/\/ EVENT-LEVEL DRAFT TEMPLATE DATA ONLY/m);
+  assert.match(legacy, /^\/\/ V1-DERIVED EVENT-POLICY RECONSTRUCTIONS consumed by the dedicated V2 \/event-\* routes\./m);
   assert.match(legacy, /attendees, guests, staff, volunteers/);
   assert.match(website, /Draft standards for respectful use of this independent information website/);
   assert.match(page, /This Code of Conduct describes expected behaviour when using the V2 website/);
