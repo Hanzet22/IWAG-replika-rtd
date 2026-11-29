@@ -4,7 +4,7 @@ import GraphicsCapabilityLab from "../../components/GraphicsCapabilityLab.vue";
 import ContrastChecker from "../../components/ContrastChecker.vue";
 import { legalPolicySlugs, legalPolicyLinks, eventPolicyLinks } from "../../data/legal-navigation";
 import { websiteLegalPolicies } from "../../data/website-legal";
-import { legalPolicies } from "../../data/legal";
+import { legalPolicies as eventLegalPolicies } from "../../data/legal";
 import { getMessages } from "../../i18n/ui";
 import { isLocale, localeKeys } from "../../i18n/locales";
 
@@ -58,7 +58,7 @@ const contentMessages = lang === "ms-my" ? getMessages("en") : t;
 const englishFallback = lang === "ms-my" || (lang === "id" && ["location", "participate", "updates"].includes(page));
 const title = englishFallback ? pageTitles.en[page] ?? "Information" : pageTitles[lang]?.[page] ?? pageTitles.en[page] ?? "Information";
 const eventPolicyKeys: Record<string, string> = { "event-coc": "coc", "event-terms": "terms", "event-privacy": "privacy", "event-other-policies": "policy" };
-const eventPolicy = eventPolicyKeys[page] ? legalPolicies[eventPolicyKeys[page]][lang === "id" ? "id" : "en"] : undefined;
+const eventPolicy = eventPolicyKeys[page] ? eventLegalPolicies[eventPolicyKeys[page]][lang === "id" ? "id" : "en"] : undefined;
 const isEventPolicyIndex = page === "event-policies";
 const legalPages = ["terms", "tnc", "privacy", "coc", "code-of-conduct", "policy", "event-policies", ...legalPolicySlugs, ...Object.keys(eventPolicyKeys)];
 const policySlug = page === "tnc" ? "terms" : page === "code-of-conduct" ? "coc" : page;
